@@ -3167,5 +3167,12 @@ body .photo-trigger.morph-photo:focus-visible :is(.course-photo-hint,.photo-zoom
  body .photo-trigger img { transform: none !important; }
 }
 
+body .bridal-page-grid .bridal-look-photo.photo-trigger.morph-photo { aspect-ratio: 4 / 5; }
+body .bridal-page-grid .bridal-look-photo.photo-trigger.morph-photo img {
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
 body .portfolio-item { border: 0; background: transparent; overflow: visible; }
 body .portfolio-item[data-category="hair"] { max-width: 236px; }

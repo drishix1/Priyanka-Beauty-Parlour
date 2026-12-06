@@ -13,7 +13,12 @@ function inspect(frame, page, width) {
   // End reveal transitions before measuring final geometry.
   d.querySelectorAll('.reveal').forEach(e => e.classList.add('is-visible'));
   const style = d.createElement('style'); style.textContent = '*{animation:none!important;transition:none!important}'; d.head.append(style);
-  const outside = [], clipped = [], smallText = [], smallTargets = [], contrast = [];
+  const outside = [], clipped = [], smallText = [], smallTargets = [], contrast = [], bridalPhotoFailures = [];
+  const bridalPhotoHeights = page === 'bridal' ? [...d.querySelectorAll('.bridal-page-grid .bridal-look-photo')].map(e => Math.round(e.getBoundingClientRect().height)) : [];
+  if (page === 'bridal') for (const e of d.querySelectorAll('.bridal-look-photo')) {
+    const height = e.getBoundingClientRect().height;
+    if (height < 150) bridalPhotoFailures.push({element:label(e),height:Math.round(height)});
+  }
   const rgb = s => (s.match(/[\d.]+/g)||[]).map(Number);
   const luminance = c => c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
   const contrastCheck = e => {
@@ -34,6 +39,13 @@ function inspect(frame, page, width) {
     if (e.matches('a,button,summary') && (r.width < 44 || r.height < 44)) smallTargets.push({element:label(e),width:Math.round(r.width),height:Math.round(r.height)});
   }
   const interactions = {};
+  if (page === 'bridal' && width === 1440) {
+    const photo=d.querySelector('.bridal-page-grid .bridal-look-photo'), viewLabel=photo.querySelector('.occasion-view');
+    photo.focus();
+    const frameRect=photo.getBoundingClientRect(), labelRect=viewLabel.getBoundingClientRect();
+    interactions.bridalKeyboardFocusMorph=photo.matches(':focus-visible') && w.getComputedStyle(photo).borderRadius!=='16px';
+    interactions.bridalViewLabelInsideFrame=labelRect.left>=frameRect.left && labelRect.right<=frameRect.right && labelRect.top>=frameRect.top && labelRect.bottom<=frameRect.bottom;
+  }
   if (width === 390 || width === 768 || width === 1440) {
     const key = (target,key,shiftKey=false) => target.dispatchEvent(new w.KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
     if (width === 390) {
@@ -49,6 +61,7 @@ function inspect(frame, page, width) {
     if(trigger){
       trigger.click(); const modal=d.getElementById('lightboxModal');
       interactions.lightboxOpen=modal.open;
+      interactions.lightboxCorrectImage=new URL(d.getElementById('lightboxImg').getAttribute('src'),d.baseURI).href===new URL(trigger.dataset.full,d.baseURI).href;
       key(d.activeElement,'Escape'); interactions.lightboxEscape=!modal.open && d.activeElement===trigger;
     }
     const filter=d.querySelector('[data-gallery-filter]:not([data-gallery-filter="all"])');
@@ -75,7 +88,7 @@ function inspect(frame, page, width) {
       if(reduced)interactions.heroReducedPause=!hero.classList.contains('is-playing');
     }
   }
-  return {page,width,innerWidth:w.innerWidth,scrollWidth:d.documentElement.scrollWidth,outside:[...new Set(outside)],clipped,smallText,smallTargets,contrast,interactions,reduced,activeAnimations,animationDetails,errors:w.auditErrors||[]};
+  return {page,width,innerWidth:w.innerWidth,scrollWidth:d.documentElement.scrollWidth,outside:[...new Set(outside)],clipped,smallText,smallTargets,contrast,bridalPhotoHeights,bridalPhotoFailures,interactions,reduced,activeAnimations,animationDetails,errors:w.auditErrors||[]};
 }
 (async () => {
   const selected = new URLSearchParams(location.search).get('page');
