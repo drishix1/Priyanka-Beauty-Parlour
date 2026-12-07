@@ -1,7 +1,7 @@
 /* Gallery styles. Preserve rule order within this file. */
 
 .gallery-section {
-  padding: clamp(60px, 8vw, 95px) 0;
+  padding: 0 0 clamp(60px, 8vw, 95px);
   background: var(--color-card-bg);
 }
 

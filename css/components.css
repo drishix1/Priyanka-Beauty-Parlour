@@ -2624,26 +2624,6 @@ button:focus-visible, a:focus-visible {
   }
 }
 
-.bridal-occasion-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding: 0;
-  margin: 0 0 28px;
-}
-
-.bridal-occasion-list li {
-  color: var(--color-primary);
-  border: 1px solid var(--color-border);
-  background: #FFFFFF;
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
 .bridal-look-photo img {
   object-fit: contain;
   object-position: center;
@@ -2685,16 +2665,6 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .bridal-occasion-list {
-    gap: var(--space-8);
-    margin-bottom: 22px;
-  }
-
-  .bridal-occasion-list li {
-    font-size: .8rem;
-    padding: 7px 12px;
-  }
-
   .bridal-consultation {
     padding: 22px 16px;
     gap: var(--space-20);
@@ -2857,16 +2827,6 @@ button:focus-visible, a:focus-visible {
   }
 }
 
-.bridal-includes {
-  text-align: center;
-  margin-bottom: var(--space-48);
-}
-
-.bridal-includes h2 {
-  font-size: 1.6rem;
-  margin-bottom: var(--space-24);
-}
-
 .bridal-page-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2895,10 +2855,6 @@ button:focus-visible, a:focus-visible {
 
 .bridal-page-grid .bridal-look-photo {
   aspect-ratio: 4 / 5;
-}
-
-.bridal-extras {
-  margin-top: 64px;
 }
 
 .inner-consultation {
@@ -3176,3 +3132,223 @@ body .bridal-page-grid .bridal-look-photo.photo-trigger.morph-photo img {
 
 body .portfolio-item { border: 0; background: transparent; overflow: visible; }
 body .portfolio-item[data-category="hair"] { max-width: 236px; }
+
+/* MOBILE MASONRY (VIBHA STYLE) */
+@media (max-width: 640px) {
+  body { overflow-x: clip; }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) {
+    display: block;
+    width: calc(100% + (2 * var(--container-pad)));
+    max-width: none;
+    margin-inline: calc(-1 * var(--container-pad));
+    padding-inline: 15px;
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :is(.service-card, .portfolio-item) {
+    display: block;
+    width: 100%;
+    margin: 0 0 14px;
+    break-inside: avoid;
+    border: 0;
+    border-radius: 0;
+    background: #fffaf3;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 1) { --mobile-masonry-ratio: .58; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 2) { --mobile-masonry-ratio: .75; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 3) { --mobile-masonry-ratio: .60; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 4) { --mobile-masonry-ratio: .58; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 5) { --mobile-masonry-ratio: .87; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 6) { --mobile-masonry-ratio: .77; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 7) { --mobile-masonry-ratio: .58; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 8) { --mobile-masonry-ratio: .96; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 9) { --mobile-masonry-ratio: .60; }
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) > :nth-child(10n + 10) { --mobile-masonry-ratio: .75; }
+
+  body :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) > .service-card > .service-media.photo-trigger,
+  body .portfolio-grid > .portfolio-item > .portfolio-photo.photo-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--mobile-masonry-ratio);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  body :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) > .service-card > .service-media.photo-trigger > img,
+  body .portfolio-grid > .portfolio-item > .portfolio-photo.photo-trigger > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0;
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) .service-content {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 12px 0;
+    background: #fffaf3;
+    text-align: left;
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) .service-name {
+    order: 0;
+    margin: 0;
+    color: #6b2a44;
+    font: italic 600 15px/1.28 "Playfair Display", var(--font-heading);
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) .service-tag {
+    order: 1;
+    margin: 0;
+    padding: 6px 0 14px;
+    color: #777;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 1.6px;
+  }
+
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid) :is(.service-desc, .service-book-link),
+  :is(.home-popular-grid, #services .category-grid, #bridal .bridal-page-grid, .portfolio-grid) :is(.photo-zoom, .occasion-view, .course-photo-hint) {
+    display: none;
+  }
+
+  body .portfolio-grid > .portfolio-item > figcaption {
+    padding: 12px 12px 0;
+    color: #6b2a44;
+    background: #fffaf3;
+    font: italic 600 15px/1.28 "Playfair Display", var(--font-heading);
+  }
+
+  body .portfolio-grid > .portfolio-item > figcaption::after {
+    content: "BEAUTY LOOK";
+    display: block;
+    padding: 6px 0 14px;
+    color: #777;
+    font: 600 10px/1.35 var(--font-body);
+    letter-spacing: 1.6px;
+  }
+
+  body .portfolio-grid > .portfolio-item[data-category="hair"] { max-width: none; }
+  body .portfolio-grid > .portfolio-item[hidden] { display: none; }
+
+  .portfolio-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-inline: calc(-1 * var(--container-pad));
+    padding: 0 15px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .portfolio-filters::-webkit-scrollbar { display: none; }
+  .portfolio-filters button { flex: 0 0 auto; min-height: 38px; padding: 8px 14px; }
+
+  .home-page main > section:not(.hero-section), .services-section, .gallery-section { padding-block: 32px; }
+  .section-title { font-size: clamp(22px, 6.4vw, 26px); }
+  .section-subtitle, .service-category-intro { font-size: 14px; }
+
+  .home-page main > section.home-experience { padding-block: 12px; }
+  .campaign-proof ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .campaign-proof li {
+    display: block;
+    min-width: 0;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .campaign-proof li + li { border-top: 0; border-left: 1px solid var(--color-gold); }
+  .campaign-proof svg { display: none; }
+  .campaign-proof p { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .campaign-proof strong, .campaign-proof .proof-daily { font-size: 20px; }
+  .campaign-proof .proof-label { font-size: 10px; line-height: 1.25; }
+}
+
+/* MOBILE FOOTER COMPACT */
+@media (max-width: 600px) {
+  .services-cta-banner {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .cta-banner-text { flex: 0 0 auto; }
+
+  .main-footer {
+    padding-top: 16px;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .footer-container {
+    gap: 14px;
+    padding-bottom: 14px;
+  }
+
+  .footer-title, .footer-follow-title {
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+  }
+
+  .footer-contact-list { gap: 6px; }
+  .footer-social-links { gap: 0; }
+  .footer-tagline { margin-top: 6px; }
+  .footer-hours { margin-top: 4px; }
+
+  .footer-bottom { padding: 10px 0; }
+  .footer-bottom-inner { gap: 2px; }
+  .footer-bottom p { font-size: .78rem; }
+}
+
+
+/* ===== BRIDAL INTRO (ornamental, relaxed spacing) ===== */
+.bridal-intro{max-width:900px;margin:0 auto;padding:14px 20px 8px;text-align:center}
+.bridal-intro .bi-orn{display:flex;align-items:center;justify-content:center;gap:10px;color:#b8862f;font-size:14px;line-height:1}
+.bridal-intro .bi-orn::before,.bridal-intro .bi-orn::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,#d4a24c)}
+.bridal-intro .bi-orn::after{transform:scaleX(-1)}
+.bridal-intro .bi-eyebrow{font:700 10.5px/1.2 Inter,Arial,sans-serif;letter-spacing:3.2px;color:#b8862f;margin:10px 0 8px;text-transform:uppercase}
+.bridal-intro .bi-title{font:700 34px/1.1 "Playfair Display",Georgia,serif;color:#2a1620;margin:0 0 10px}
+.bridal-intro .bi-title em{font-style:italic;font-weight:400;color:#B83B5E}
+.bridal-intro .bi-nowrap{white-space:nowrap}
+.bridal-intro .bi-sub{font-size:14.5px;line-height:1.55;color:#5a4650;max-width:300px;margin:0 auto}
+@media (min-width:900px){
+  .bridal-intro{padding:30px 24px 10px}
+  .bridal-intro .bi-eyebrow{margin:12px 0 10px}
+  .bridal-intro .bi-title{font-size:50px;margin-bottom:12px}
+  .bridal-intro .bi-sub{font-size:17px;max-width:560px}
+}
+
+/* ===== BRIDAL PAGE SPACING ===== */
+.bridal-page #bridal.services-section { padding-top: 0; }
+.bridal-page #bridal > .container { padding-top: 0; }
+.bridal-page section[aria-labelledby="looksTitle"] > .section-header { margin: 18px 0 14px; }
+.bridal-page #looksTitle { margin: 0; }
+@media (min-width: 900px) {
+  .bridal-page section[aria-labelledby="looksTitle"] > .section-header { margin: 30px 0 16px; }
+}
+
+/* ===== GALLERY INTRO (Vibha style) ===== */
+.gallery-intro{max-width:1100px;margin:0 auto;padding:30px 16px 8px;text-align:left}
+.gallery-intro .gi-eyebrow{font:700 11px/1.2 Inter,Arial,sans-serif;letter-spacing:3px;color:#7a1f45;text-transform:uppercase;margin:0}
+.gallery-intro .gi-title{font:400 clamp(44px,11vw,70px)/1.02 "Playfair Display",Georgia,serif;color:#2a1620;margin:14px 0 18px;letter-spacing:-1px}
+.gallery-intro .gi-title em{display:block;font-style:italic;color:#B83B5E}
+.gallery-intro .gi-text{font-size:16px;line-height:1.7;color:#666;max-width:620px;margin:0}
+.gallery-intro .gi-credit{border-left:1px solid #b9a98f;padding-left:18px;margin:22px 0;font-size:14px;line-height:1.9;color:#666;max-width:620px}
+.gallery-intro .credit-name{font-family:"Great Vibes","Playfair Display",cursive;font-size:2em;font-weight:400;color:#B8862F;letter-spacing:.5px;line-height:1;padding-left:4px;white-space:nowrap}
+@media (min-width:900px){ .gallery-intro{padding:56px 24px 16px} .gallery-intro .gi-credit{font-size:15px} }
